@@ -90,6 +90,8 @@ Prometheus 的宿主端口可用 `.env` 中的 `TICKETHUB_PROMETHEUS_PORT` 调�
 | `make test` / `make vet` / `make build` | 宿主机上验证与编译 |
 | `make k8s-start` / `make k8s-stop` | 启停 minikube |
 
+`make k8s-start` 默认沿用已有 minikube 集群的 Kubernetes 版本，新建集群时使用 minikube 默认版本。需要指定版本时可执行 `make k8s-start K8S_VERSION=v1.37.0`；已有集群不支持直接降级，遇到 `K8S_DOWNGRADE_UNSUPPORTED` 时应沿用其现有版本。该命令只启动集群，应用仍需通过 `deploy/k8s/` 下的清单部署。
+
 服务镜像基于 distroless，内部没有 shell，`docker exec` 无法进入。`make debug SVC=<服务名>` 会启动一个共享目标容器网络与 PID 命名空间的 Alpine 容器，可在其中访问 `localhost:<端口>`、通过 `/proc/1/root` 读取容器文件系统、通过 `/proc/1/environ` 核对实际生效的环境变量。
 
 ### 配置注入
